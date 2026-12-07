@@ -1,120 +1,132 @@
 
 import { useState } from "react";
 
-type Task = {
-  id: string;
-  title: string;
-  done: boolean;
-};
-
 function App() {
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [text, setText] = useState("");
-  const [search, setSearch] = useState("");
+  // use states
+  const [bill, setBill] = useState("");
+  const [tipPercent, setTipPercent] = useState(10);
+  const [people, setPeople] = useState("1");
 
-  function addTask() {
-    if (text.trim() === "") return;
+  // Convert input strings into numbers
+  const billNum = parseFloat(bill) || 0;
 
-    setTasks([
-      ...tasks,
-      {
-        id: crypto.randomUUID(),
-        title: text.trim(),
-        done: false,
-      },
-    ]);
+  const peopleNum = Math.max(1, parseInt(people) || 1);
 
-    setText("");
-  }
+  // Derived calculations
+  const tip = (billNum * tipPercent) / 100;
 
-  function toggleTask(id: string) {
-    setTasks(
-      tasks.map((t) =>
-        t.id === id ? { ...t, done: !t.done } : t
-      )
-    );
-  }
+  const total = billNum + tip;
 
-  function deleteTask(id: string) {
-    setTasks(tasks.filter((t) => t.id !== id));
-  }
-
-  const filteredTasks = tasks.filter((task) =>
-    task.title.toLowerCase().includes(search.toLowerCase())
-  );
+  const perPerson = total / peopleNum;
 
   return (
-    <div className="min-h-screen bg-slate-950 p-6 text-white">
-      <div className="mx-auto max-w-lg rounded-2xl bg-slate-800 p-6">
+    <div className="min-h-screen bg-slate-950 p-6 text-white flex items-center justify-center">
 
-        <h1 className="mb-5 text-2xl font-bold">
-          My Todo List
+      <div className="w-full max-w-lg rounded-2xl bg-slate-800 p-7 shadow-xl">
+
+      
+        <h1 className="text-3xl font-bold text-center">
+          Bill Splitter
         </h1>
 
-        <div className="flex gap-2">
-          <input
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Enter a task..."
-            className="min-w-0 flex-1 rounded-lg p-2 text-black"
-          />
+        <p className="mt-2 text-center text-slate-400">
+          Split your restaurant bill easily
+        </p>
 
-          <button
-            onClick={addTask}
-            className="rounded-lg bg-blue-500 px-4 py-2"
-          >
-            Add
-          </button>
+        <div className="mt-8">
+          <label className="mb-2 block font-semibold">
+            Bill Amount (₹)
+          </label>
+
+          <input
+            type="number"
+            value={bill}
+            onChange={(e) => setBill(e.target.value)}
+            placeholder="Enter bill amount"
+            min="0"
+            className="w-full rounded-lg p-3 text-black"
+          />
         </div>
 
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search tasks..."
-          className="mt-4 w-full rounded-lg p-2 text-black"
-        />
+        <div className="mt-6">
+          <label className="mb-3 block font-semibold">
+            Select Tip Percentage
+          </label>
 
-        {tasks.length === 0 && (
-          <p className="mt-5 text-slate-400">
-            No tasks yet - add one
-          </p>
-        )}
-
-        <ul className="mt-5 space-y-3">
-          {filteredTasks.map((task) => (
-            <li
-              key={task.id}
-              className="flex items-center justify-between rounded-lg bg-slate-700 p-3"
-            >
-              <span
-                onClick={() => toggleTask(task.id)}
-                className={`flex-1 cursor-pointer ${
-                  task.done
-                    ? "line-through text-slate-400"
-                    : ""
+          <div className="grid grid-cols-4 gap-2">
+            {[5, 10, 15, 20].map((percent) => (
+              <button
+                key={percent}
+                onClick={() => setTipPercent(percent)}
+                className={`rounded-lg py-3 font-bold ${
+                  tipPercent === percent
+                    ? "bg-blue-500 text-white"
+                    : "bg-slate-700 text-slate-300"
                 }`}
               >
-                {task.title}
-              </span>
-
-              <button
-                onClick={() => deleteTask(task.id)}
-                className="ml-3 rounded bg-red-500 px-3 py-1"
-              >
-                Delete
+                {percent}%
               </button>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        </div>
+        
+        <div className="mt-6">
+          <label className="mb-2 block font-semibold">
+            Number of People
+          </label>
 
-        <p className="mt-5 text-sm text-slate-400">
-          {tasks.filter((task) => task.done).length} of{" "}
-          {tasks.length} done
-        </p>
+          <input
+            type="number"
+            value={people}
+            onChange={(e) => setPeople(e.target.value)}
+            min="1"
+            className="w-full rounded-lg p-3 text-black"
+          />
+        </div>
+
+        <div className="mt-8 space-y-4 rounded-xl bg-slate-900 p-5">
+
+          <div className="flex justify-between">
+            <span className="text-slate-400">
+              Total Tip
+            </span>
+
+            <span className="font-bold">
+              ₹{tip.toFixed(2)}
+            </span>
+          </div>
+
+          <div className="flex justify-between">
+            <span className="text-slate-400">
+              Total to Pay
+            </span>
+
+            <span className="font-bold">
+              ₹{total.toFixed(2)}
+            </span>
+          </div>
+
+          <div className="border-t border-slate-700 pt-4">
+            <p className="text-slate-400">
+              Amount Per Person
+            </p>
+
+            {billNum > 0 && (
+              <h2 className="mt-2 text-3xl font-bold text-green-400">
+                ₹{perPerson.toFixed(2)}
+              </h2>
+            )}
+
+            <p className="mt-2 text-sm text-slate-400">
+              {peopleNum} {peopleNum === 1 ? "person" : "people"}
+            </p>
+          </div>
+
+        </div>
 
       </div>
     </div>
   );
 }
 
-export default App;
+export default Ap
