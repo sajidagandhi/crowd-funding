@@ -84,49 +84,33 @@ function App() {
           />
         </div>
 
-        <div className="mt-8 space-y-4 rounded-xl bg-slate-900 p-5">
+        {billNum > 0 && (
+  <div className="mt-8 space-y-4 rounded-xl bg-slate-900 p-5">
 
-          <div className="flex justify-between">
-            <span className="text-slate-400">
-              Total Tip
-            </span>
-
-            <span className="font-bold">
-              ₹{tip.toFixed(2)}
-            </span>
-          </div>
-
-          <div className="flex justify-between">
-            <span className="text-slate-400">
-              Total to Pay
-            </span>
-
-            <span className="font-bold">
-              ₹{total.toFixed(2)}
-            </span>
-          </div>
-
-          <div className="border-t border-slate-700 pt-4">
-            <p className="text-slate-400">
-              Amount Per Person
-            </p>
-
-            {billNum > 0 && (
-              <h2 className="mt-2 text-3xl font-bold text-green-400">
-                ₹{perPerson.toFixed(2)}
-              </h2>
-            )}
-
-            <p className="mt-2 text-sm text-slate-400">
-              {peopleNum} {peopleNum === 1 ? "person" : "people"}
-            </p>
-          </div>
-
-        </div>
-
-      </div>
+    <div className="flex justify-between">
+      <span className="text-slate-400">Total Tip</span>
+      <span className="font-bold">₹{tip.toFixed(2)}</span>
     </div>
-  );
+
+    <div className="flex justify-between">
+      <span className="text-slate-400">Total to Pay</span>
+      <span className="font-bold">₹{total.toFixed(2)}</span>
+    </div>
+
+    <div className="border-t border-slate-700 pt-4">
+      <p className="text-slate-400">Amount Per Person</p>
+
+      <h2 className="mt-2 text-3xl font-bold text-green-400">
+        ₹{perPerson.toFixed(2)}
+      </h2>
+
+      <p className="mt-2 text-sm text-slate-400">
+        {peopleNum} {peopleNum === 1 ? "person" : "people"}
+      </p>
+    </div>
+
+  </div>
+);
 }
 
-export default App
+export default App;
