@@ -44,7 +44,7 @@ function App() {
             onChange={(e) => setBill(e.target.value)}
             placeholder="Enter bill amount"
             min="0"
-            className="w-full rounded-lg p-3 text-black"
+            className="w-full rounded-lg p-3 text-white"
           />
         </div>
 
@@ -80,7 +80,7 @@ function App() {
             value={people}
             onChange={(e) => setPeople(e.target.value)}
             min="1"
-            className="w-full rounded-lg p-3 text-black"
+            className="w-full rounded-lg p-3 text-white"
           />
         </div>
 
